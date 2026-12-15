@@ -1,0 +1,96 @@
+.poster-show {
+  margin: 0 var(--gutter);
+}
+
+.marquee {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+
+  h2 {
+    font: 400 clamp(1.4rem, 2.1vw, 2.8rem)/1.15 var(--anton);
+    text-transform: uppercase;
+    transform: skew(-6deg);
+  }
+}
+
+.bulbs {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+  align-items: center;
+  padding-block: .55rem;
+  background: #21130c;
+  border-block: 1px solid #754025;
+  mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+
+  i {
+    --halo: calc(7px + 20px * var(--glow));
+    width: clamp(5px, .42vw, 9px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: hsl(42 100% calc(78% + 21% * var(--glow)));
+    box-shadow: 0 0 calc(var(--halo) / 3) 1px #ffe6a6,
+                0 0 var(--halo) calc(var(--halo) / 4) #ff902eaa;
+  }
+
+  .dim { animation: dim 3.8s ease-in-out infinite; }
+  .dim ~ .dim { animation-duration: 4.9s; animation-delay: -2.6s; }
+}
+
+.poster-show > .bulbs {
+  .dim { animation-duration: 4.5s; animation-delay: -1.9s; }
+  .dim ~ .dim { animation-duration: 3.5s; animation-delay: -.8s; }
+}
+
+@keyframes dim {
+  0%, 80%, 100% { opacity: 1; }
+  17%, 24% { opacity: .2; }
+  45% {
+    opacity: 1;
+    box-shadow: 0 0 8px 3px #fff1c2, 0 0 27px 10px #ff982bd9;
+  }
+}
+
+.posters {
+  margin-block: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(.75rem, 1.4vw, 1.8rem);
+
+  @media (max-width: 700px), (max-aspect-ratio: 4/5) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.poster {
+  position: relative;
+  min-width: 0;
+  border-radius: 4px;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .outgoing {
+    position: absolute;
+    inset: 0;
+    animation: dissolve 1s ease-in-out forwards;
+    @media (prefers-reduced-motion: reduce) { display: none; }
+  }
+}
+
+@keyframes dissolve {
+  to { opacity: 0; }
+}
+
+@media (max-width: 850px) {
+  .bulbs i:nth-child(even) { display: none; }
+}
+@media (max-width: 550px) {
+  .bulbs i:nth-child(4n+3) { display: none; }
+}

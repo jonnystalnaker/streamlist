@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom';
 import Icon from './Icon.jsx';
+import './NavBar.css';
 
-// One entry per route. NavLink adds the "active" class to the current page.
 const links = [
-  { to: '/', label: 'StreamList', icon: 'playlist_play', end: true },
+  { to: '/', label: 'Watchlist', icon: 'playlist_play', end: true },
   { to: '/movies', label: 'Movies', icon: 'movie' },
   { to: '/cart', label: 'Cart', icon: 'shopping_cart' },
   { to: '/about', label: 'About', icon: 'info' },
@@ -13,10 +13,8 @@ function NavBar() {
   return (
     <header className="navbar">
       <NavLink to="/" className="brand" aria-label="StreamList home">
-        <Icon name="live_tv" filled className="brand-icon" />
-        <span>
-          EZTech<strong>Movie</strong>
-        </span>
+        <img src="/favicon.svg" alt="" width="42" height="36" />
+        StreamList
       </NavLink>
       <nav aria-label="Main navigation">
         <ul className="nav-links">
@@ -28,7 +26,7 @@ function NavBar() {
                 className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
               >
                 <Icon name={link.icon} />
-                <span className="nav-label">{link.label}</span>
+                {link.label}
               </NavLink>
             </li>
           ))}

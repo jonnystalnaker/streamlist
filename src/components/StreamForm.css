@@ -1,0 +1,88 @@
+.stream-form {
+  display: flex;
+  gap: .75rem;
+  max-width: 46rem;
+  font-size: clamp(1rem, 1.1vw, 1.2rem);
+}
+
+.input-wrap, .btn-primary, .status {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.input-wrap, .btn-primary {
+  min-height: clamp(3.35rem, 4vw, 4.4rem);
+  padding-inline: 1.25em;
+  border-radius: 4px;
+}
+
+.input-wrap {
+  flex: 1;
+  min-width: 0;
+  background: #161616;
+  border: 1px solid #696661;
+  color: var(--muted);
+
+  &:hover { border-color: var(--paper); }
+  &:focus-within { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    color: var(--paper);
+    background: transparent;
+    border: 0;
+    outline: none;
+    padding: 0;
+  }
+
+  input::placeholder { color: var(--muted); }
+}
+
+.btn-primary {
+  gap: .8em;
+  padding-left: 0;
+  background: var(--enamel);
+  color: white;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  transition: translate .2s;
+  /* The notches meet the perforation on the ticket stub. */
+  mask: radial-gradient(circle at 3em 0, transparent 5px, black 6px) top / 100% 51% no-repeat,
+        radial-gradient(circle at 3em 100%, transparent 5px, black 6px) bottom / 100% 51% no-repeat;
+
+  .material-symbols-rounded {
+    font-size: 1.25em;
+    width: 2.4em;
+    border-right: 1px dashed currentColor;
+  }
+
+  &:disabled { background: #b81c2a; cursor: not-allowed; }
+  &:enabled:hover { background: var(--paper); color: var(--black); translate: 0 -2px; }
+  &:enabled:active { translate: 0 1px; }
+  &:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+}
+
+.status:not(:empty) {
+  padding-top: .75rem;
+  margin-bottom: -2.25rem;
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px #000;
+}
+
+@media (max-width: 1080px) {
+  .stream-form { gap: .5rem; }
+  .input-wrap { padding-inline: .6rem; gap: .4rem; }
+  .btn-primary { font-size: .85rem; gap: .55rem; padding-right: .75rem; }
+}
+
+@media (max-width: 460px), (701px <= width <= 815px) {
+  .input-wrap .input-icon { display: none; }
+}
+@media (max-width: 360px) {
+  .stream-form { flex-direction: column; }
+  .btn-primary { justify-content: center; mask: none; }
+}

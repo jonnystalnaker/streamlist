@@ -1,3 +1,4 @@
+import './StreamForm.css';
 import { useState } from 'react';
 import Icon from './Icon.jsx';
 
@@ -19,7 +20,7 @@ function StreamForm({ onSubmit, label, placeholder, buttonText }) {
         {label}
       </label>
       <div className="input-wrap">
-        <Icon name="search" className="input-icon" />
+        <Icon name="movie" className="input-icon" />
         <input
           id="stream-input"
           type="text"

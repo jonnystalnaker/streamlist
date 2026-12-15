@@ -1,13 +1,15 @@
+import TitleCard from '../components/TitleCard.jsx';
 import Icon from '../components/Icon.jsx';
 
-// Shared empty state for pages that get built in later weeks.
-function Placeholder({ icon, title, message }) {
+function Placeholder({ icon, title, message, children }) {
   return (
-    <section className="page placeholder">
-      <Icon name={icon} className="placeholder-icon" />
-      <h1>{title}</h1>
-      <p className="lede">{message}</p>
-    </section>
+    <TitleCard title={title}>
+      <p className="lede">
+        <Icon name={icon} />
+        {message}
+      </p>
+      {children}
+    </TitleCard>
   );
 }
 

@@ -1,0 +1,83 @@
+.navbar, .nav-links, .brand, .nav-link {
+  display: flex;
+  align-items: center;
+}
+
+.navbar {
+  padding-inline: var(--gutter);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  gap: .32em;
+  font: 400 clamp(1.6rem, 2vw, 2.5rem)/1 var(--anton);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+
+  img { width: 1.25em; height: auto; transition: translate .2s; }
+  &:hover img { translate: .1em; }
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 3.4vw;
+}
+
+.nav-link {
+  position: relative;
+  justify-content: center;
+  gap: .45em;
+  min-height: clamp(4.5rem, 5.6vw, 5.6rem);
+  color: var(--muted);
+  font: 400 clamp(1rem, 1.08vw, 1.4rem)/1.15 var(--typewriter);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+
+  .material-symbols-rounded { font-size: 1.3em; transition: translate .2s; }
+  &:hover, &.active { color: var(--paper); }
+  &:hover .material-symbols-rounded, &.active .material-symbols-rounded { color: var(--red); }
+  &:hover .material-symbols-rounded { translate: 0 -2px; }
+  &:active .material-symbols-rounded { translate: 0 1px; }
+  &:focus-visible { outline-offset: -2px; }
+
+  &.active::before, &.active::after {
+    content: '';
+    position: absolute;
+    bottom: 15%;
+    background: var(--red);
+    width: 100%;
+    height: 1px;
+  }
+
+  &.active::after {
+    width: .38em;
+    height: .38em;
+    translate: 0 50%;
+    rotate: 45deg;
+    outline: 3px solid var(--black);
+  }
+}
+
+@media (max-width: 700px) {
+  .brand { font-size: min(4.2vw, 1.6rem); }
+  .nav-links { gap: 1.5vw; }
+  .nav-link {
+    flex-direction: column;
+    gap: .25em;
+    font-size: .78rem;
+    letter-spacing: 0;
+    min-height: 4.25rem;
+    min-width: 2.75rem;
+    &.active::before, &.active::after { bottom: 10%; }
+  }
+  .nav-link .material-symbols-rounded { font-size: 1.25rem; }
+}
+
+@media (max-width: 365px) {
+  .brand { font-size: 0; }
+  .brand img { width: 2.2rem; }
+  .nav-links { gap: 4vw; }
+}
