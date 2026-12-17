@@ -1,0 +1,46 @@
+.watch-items {
+  margin: .9rem 0 0;
+  padding: 0;
+  max-inline-size: 46rem;
+  list-style: none;
+  background: rgb(9 9 9 / 90%);
+}
+
+.watch-item {
+  border-block-end: 1px solid var(--line);
+  padding-block: .25rem;
+
+  &, form, button {
+    display: flex;
+    align-items: center;
+  }
+
+  form { width: 100%; }
+  .input-wrap { min-height: 2.75rem; }
+
+  button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    justify-content: center;
+    color: var(--muted);
+
+    &:enabled:hover { color: var(--red); }
+    &:disabled { opacity: .45; }
+  }
+
+  .watch-toggle {
+    flex: 1;
+    min-width: 0;
+    gap: .7rem;
+    padding: .45rem .65rem;
+    text-align: start;
+    justify-content: start;
+    overflow-wrap: anywhere;
+    color: var(--paper);
+
+    &[aria-pressed="true"] {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+  }
+}

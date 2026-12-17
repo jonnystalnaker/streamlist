@@ -5,13 +5,10 @@
   font-size: clamp(1rem, 1.1vw, 1.2rem);
 }
 
-.input-wrap, .btn-primary, .status {
+.input-wrap, .btn-primary {
   display: flex;
   align-items: center;
   gap: .65rem;
-}
-
-.input-wrap, .btn-primary {
   min-height: clamp(3.35rem, 4vw, 4.4rem);
   padding-inline: 1.25em;
   border-radius: 4px;
@@ -63,14 +60,6 @@
   &:enabled:hover { background: var(--paper); color: var(--black); translate: 0 -2px; }
   &:enabled:active { translate: 0 1px; }
   &:focus-visible { outline-color: currentColor; outline-offset: -4px; }
-}
-
-.status:not(:empty) {
-  padding-top: .75rem;
-  margin-bottom: -2.25rem;
-  font-size: .94rem;
-  overflow-wrap: anywhere;
-  text-shadow: 0 1px 3px #000;
 }
 
 @media (max-width: 1080px) {

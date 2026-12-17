@@ -2,10 +2,10 @@
 
 StreamList is a React app for EZTechMovie, built for the INT499 Capstone for Information Technology at The University of Arizona Global Campus.
 
-## Week 1 scope
+## Week 2 scope
 
 - Navigation with React Router across four pages: StreamList, Movies, Cart and About
-- StreamList home page with a form component that logs each entry to the browser console
+- Watchlist with inline editing, watched status, confirmed removal and local storage
 - Movies, Cart and About pages left empty for later weeks
 - Plain nested CSS, local Inter, Anton and [Special Elite](https://fonts.google.com/specimen/Special+Elite) fonts, and Material Symbols icons
 
@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-Open the address Vite prints and open the browser console. Try a title with spaces at both ends, click Add to list, and submit another with Enter. Both trimmed titles should appear in the console. The form clears and the latest confirmation stays on screen.
+Open the address Vite prints and open the browser console. Try a title with spaces at both ends, click Add to list, and submit another with Enter. Both trimmed titles should appear in the console. The field clears and both titles stay on screen. Edit one, mark the other watched, then reload. Confirm both changes persist. Delete one title and reopen the page to check the other remains.
 
 The posters are independent of the input. Six different films appear at once. A poster changes every two to four seconds. Click any poster or focus it and press Enter or Space to start the same one-second fade immediately. Two bulbs per row dim at different times, or one per row on phones. Reduced motion disables the automatic changes and fades. Manual swaps still work.
 
@@ -30,6 +30,7 @@ src/
   App.css               styles
   main.jsx              entry point with BrowserRouter
   components/
+    WatchItem.jsx       title, watched status and edit controls
     NavBar.jsx          NavLink navigation bar
     StreamForm.jsx      controlled form (props: onSubmit, label, placeholder, buttonText)
     Icon.jsx            Material Symbols icon helper
@@ -39,7 +40,7 @@ src/
     posters.js          poster credits and filenames
     pages.js            route titles and descriptions
   pages/
-    StreamList.jsx      home page, logs input to the console
+    StreamList.jsx      watchlist state and local storage
     Movies.jsx          empty for now
     Cart.jsx            empty for now
     About.jsx           empty for now
